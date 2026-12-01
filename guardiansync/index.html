@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GuardianSync — CIMAGE Nexus | Attendance &amp; Parent Connect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">GS</div>
+        <div>
+          <div class="brand-title">GuardianSync</div>
+          <div class="brand-sub">CIMAGE Nexus Suite</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-view="radar">
+          <span class="nav-icon">📡</span>
+          <span>Accountability Radar</span>
+        </button>
+        <button class="nav-item" data-view="report-card">
+          <span class="nav-icon">📄</span>
+          <span>Monthly Report Card</span>
+        </button>
+        <button class="nav-item" data-view="auto-call">
+          <span class="nav-icon">📞</span>
+          <span>Automated Parent Call</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="council-badge">
+          <span class="dot-live"></span>
+          <span>75% Attendance &amp; Parent Sync</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Student Accountability Radar</h1>
+          <p id="page-subtitle" class="muted">Track attendance, CodeSetu learning, and trigger automated parent updates before exam-form blocks.</p>
+        </div>
+        <div class="role-pill">
+          <span>🛡️</span>
+          <strong>Monthly Cycle • CIMAGE BCA</strong>
+        </div>
+      </header>
+
+      <!-- VIEW 1: ACCOUNTABILITY RADAR -->
+      <section id="view-radar" class="view active">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="muted">Total Monitored</span>
+            <strong class="kpi-num">120</strong>
+            <small class="muted">BCA Sem 2 Students</small>
+          </div>
+          <div class="kpi-card">
+            <span class="muted">At-Risk (&lt;75% Attendance)</span>
+            <strong class="kpi-num warn" id="at-risk-count">3</strong>
+            <small class="muted">Auto-Flagged for Parent Sync</small>
+          </div>
+          <div class="kpi-card">
+            <span class="muted">Automated Calls Sent</span>
+            <strong class="kpi-num accent" id="calls-sent-count">1</strong>
+            <small class="muted">This Month</small>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-header">
+            <h3>Batch Accountability Tracker</h3>
+            <div class="filter-tabs">
+              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="risk">At Risk (&lt;75%)</button>
+              <button class="filter-btn" data-filter="safe">On Track</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="gs-table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Attendance</th>
+                  <th>CodeSetu Activity</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="students-tbody">
+                <!-- Populated by app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: MONTHLY REPORT CARD -->
+      <section id="view-report-card" class="view">
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag-pill">Auto-Generated Monthly Summary</span>
+            <h2>Parent Report Card Preview</h2>
+            <p class="muted" style="margin-bottom: 16px;">Select a student to preview and dispatch their monthly attendance + learning report card to parents.</p>
+
+            <div class="form-group">
+              <label for="rc-student-select">Select Student</label>
+              <select id="rc-student-select" class="input-field"></select>
+            </div>
+
+            <div class="dispatch-btns">
+              <button class="btn btn-primary" id="send-whatsapp-btn">Send via WhatsApp 📱</button>
+              <button class="btn btn-outline" id="send-email-btn">Send via Email ✉️</button>
+            </div>
+            <div id="rc-dispatch-status" class="status-toast hidden"></div>
+          </div>
+
+          <div class="card report-sheet" id="report-sheet">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: AUTOMATED PARENT CALL -->
+      <section id="view-auto-call" class="view">
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag-pill">Automated Voice IVR Engine</span>
+            <h2>AI / IVR Parent Call System</h2>
+            <p class="muted" style="margin-bottom: 18px;">Jin students ki attendance &lt;75% hai aur CodeSetu par bhi inactive hain, unke parents ko automatically Hindi ya English me call jata hai.</p>
+
+            <div class="form-group">
+              <label for="call-student-select">Select At-Risk Student</label>
+              <select id="call-student-select" class="input-field"></select>
+            </div>
+
+            <div class="form-group">
+              <label>Call Language</label>
+              <div class="lang-toggle">
+                <button type="button" class="lang-btn active" data-lang="hi">Hindi (हिंदी)</button>
+                <button type="button" class="lang-btn" data-lang="en">English</button>
+              </div>
+            </div>
+
+            <div class="dispatch-btns">
+              <button class="btn btn-warning" id="start-call-btn">Simulate Automated Call 📞</button>
+              <button class="btn btn-outline" id="speak-call-btn">Listen Voice Preview 🔊</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Live Call Status &amp; Transcript</h3>
+            <div id="call-idle" class="call-placeholder">
+              <p class="muted">Select a student and click <strong>Simulate Automated Call</strong> to watch the automated parent call workflow.</p>
+            </div>
+            <div id="call-live-box" class="hidden">
+              <div class="call-badge" id="call-status-badge">Dialing Parent...</div>
+              <div class="transcript-box" id="call-transcript"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

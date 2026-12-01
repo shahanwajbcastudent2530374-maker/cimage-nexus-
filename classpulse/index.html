@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClassPulse — CIMAGE Nexus | Lost-Loop Breaker & Clarity Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">CP</div>
+        <div>
+          <div class="brand-title">ClassPulse</div>
+          <div class="brand-sub">CIMAGE Nexus Suite</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-view="exit-ticket">
+          <span class="nav-icon">⚡</span>
+          <span>60s Exit Ticket</span>
+        </button>
+        <button class="nav-item" data-view="faculty-dash">
+          <span class="nav-icon">📊</span>
+          <span>Clarity Heatmap</span>
+        </button>
+        <button class="nav-item" data-view="peer-queue">
+          <span class="nav-icon">🤝</span>
+          <span>Peer Mentor Queue</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="council-badge">
+          <span class="dot-live"></span>
+          <span>Lost-Loop Prevention Engine</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">60-Second End-of-Class Exit Ticket</h1>
+          <p id="page-subtitle" class="muted">Har class ke end me 1-minute check — taaki aaj ka doubt kal ka "Lost Loop" na bane.</p>
+        </div>
+        <div class="role-pill">
+          <span>🏫</span>
+          <strong>BCA Sem 2 • Live Lecture Pulse</strong>
+        </div>
+      </header>
+
+      <!-- VIEW 1: STUDENT EXIT TICKET -->
+      <section id="view-exit-ticket" class="view active">
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag-pill">Student Check-In</span>
+            <h2>Aaj Ki Class Kitni Samajh Aayi?</h2>
+            <p class="muted" style="margin-bottom: 18px;">Lecture khatam hone par 30 seconds me apna honest pulse dein. Anonymous &amp; fast.</p>
+
+            <div class="form-group">
+              <label for="subject-select">Select Today's Lecture</label>
+              <select id="subject-select" class="input-field">
+                <option value="c-pointers">C Programming — Pointers &amp; Memory</option>
+                <option value="dbms-norm">DBMS — 2NF &amp; 3NF Normalization</option>
+                <option value="web-flex">Web Design — CSS Flexbox &amp; Grid</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Concept Clarity Level</label>
+              <div class="pulse-options" id="pulse-options">
+                <button type="button" class="pulse-btn" data-level="clear">
+                  <span class="pulse-emoji">😄</span>
+                  <strong>Crystal Clear</strong>
+                  <small>Sab samajh aa gaya</small>
+                </button>
+                <button type="button" class="pulse-btn" data-level="partial">
+                  <span class="pulse-emoji">🤔</span>
+                  <strong>Thoda Doubt Hai</strong>
+                  <small>1-2 points unclear</small>
+                </button>
+                <button type="button" class="pulse-btn" data-level="lost">
+                  <span class="pulse-emoji">😵</span>
+                  <strong>Samajh Nahi Aaya</strong>
+                  <small>Need basic recap</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="doubt-input">Kahan atke? (Optional 1-line note)</label>
+              <input type="text" id="doubt-input" class="input-field" placeholder="e.g. *ptr aur &amp;x me confusion ho raha hai..." />
+            </div>
+
+            <button class="btn btn-primary" id="submit-pulse-btn" style="width:100%;">Submit 60s Pulse →</button>
+          </div>
+
+          <div class="card">
+            <span class="tag-pill">Instant Action</span>
+            <h3>What Happens After You Submit?</h3>
+            <div id="pulse-idle-info" class="info-stack">
+              <div class="info-item">
+                <span>1️⃣</span>
+                <div>
+                  <strong>Live Class Score Updates</strong>
+                  <p class="muted">Faculty aur Council ko turant pata chalta hai ki kitne % students ko topic clear hua.</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <span>2️⃣</span>
+                <div>
+                  <strong>Lost-Loop Auto-Alert (&lt;70% Clarity)</strong>
+                  <p class="muted">Agar 30%+ students confused hain, to next class se pehle 10-min recap trigger hota hai.</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <span>3️⃣</span>
+                <div>
+                  <strong>Peer Mentor + CodeSetu Link</strong>
+                  <p class="muted">Confused students ko turant easy Hinglish recap aur Peer Mentor slot mil jata hai.</p>
+                </div>
+              </div>
+            </div>
+
+            <div id="pulse-submitted-box" class="submitted-box hidden">
+              <div class="submitted-badge">✅ Pulse Recorded!</div>
+              <h4 id="submitted-title"></h4>
+              <p id="submitted-desc" class="muted"></p>
+              <div class="submitted-actions">
+                <button class="btn btn-outline btn-sm" id="view-heatmap-after-btn">See Live Heatmap Impact 📊</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: FACULTY & COUNCIL CLARITY HEATMAP -->
+      <section id="view-faculty-dash" class="view">
+        <div id="lost-loop-banner" class="alert-banner">
+          <div>
+            <strong>⚠️ LOST LOOP ALERT: C Programming (Pointers &amp; Memory)</strong>
+            <p>Sirf <span id="alert-pct">58%</span> students ko concept clear hai. Kal ki next class se pehle 10-minute Peer Recap recommended hai!</p>
+          </div>
+          <button class="btn btn-warning btn-sm" id="trigger-recap-btn">Schedule 10-Min Recap</button>
+        </div>
+
+        <div class="heatmap-grid" id="heatmap-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="card" style="margin-top: 20px;">
+          <h3>Recent Student Doubt Flags (Anonymous)</h3>
+          <ul class="doubt-feed" id="doubt-feed">
+            <!-- Populated dynamically -->
+          </ul>
+        </div>
+      </section>
+
+      <!-- VIEW 3: PEER MENTOR QUEUE -->
+      <section id="view-peer-queue" class="view">
+        <div class="card">
+          <span class="tag-pill">Student Council Execution</span>
+          <h2>Peer-Level Doubt &amp; Recap Sessions</h2>
+          <p class="muted" style="margin-bottom: 18px;">Selected Council seniors &amp; top coders flagged topics ko claim karke easy language + practical demo se solve karte hain.</p>
+          <div class="mentor-list" id="mentor-list">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
